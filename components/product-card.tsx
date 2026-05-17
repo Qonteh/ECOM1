@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Heart, MapPin, Eye, Clock, BadgeCheck, Star, Sparkles } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -58,15 +59,25 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
       <Link href={`/product/${product.id}`}>
         <Card className={cn('overflow-hidden transition-all group', cardStyles[themeId])}>
           <div className="flex">
-            <div className={cn('relative w-40 h-32 shrink-0 bg-muted', 
+            <div className={cn('relative w-40 h-32 shrink-0 bg-muted overflow-hidden', 
               themeId === 'ocean' && 'rounded-xl m-2',
               themeId === 'kilimanjaro' && 'w-48'
             )}>
-              <div className="absolute inset-0 flex items-center justify-center text-muted-foreground bg-gradient-to-br from-muted to-muted/50">
-                <span className="text-3xl font-light opacity-50">IMG</span>
-              </div>
+              {product.images && product.images[0] && product.images[0].startsWith('http') ? (
+                <Image
+                  src={product.images[0]}
+                  alt={product.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="160px"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-muted-foreground bg-gradient-to-br from-muted to-muted/50">
+                  <span className="text-3xl font-light opacity-50">IMG</span>
+                </div>
+              )}
               {product.featured && (
-                <Badge className={cn('absolute top-2 left-2 bg-accent text-accent-foreground', badgeStyles[themeId])}>
+                <Badge className={cn('absolute top-2 left-2 bg-accent text-accent-foreground z-10', badgeStyles[themeId])}>
                   {themeId === 'kilimanjaro' ? 'TOP' : 'Featured'}
                 </Badge>
               )}
@@ -126,12 +137,22 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
         {/* SAFARI THEME - Classic rounded design */}
         {themeId === 'safari' && (
           <>
-            <div className={cn('relative bg-muted', imageStyles[themeId])}>
-              <div className="absolute inset-0 flex items-center justify-center text-muted-foreground bg-gradient-to-br from-muted to-muted/50">
-                <span className="text-5xl font-light opacity-40">IMG</span>
-              </div>
+            <div className={cn('relative bg-muted overflow-hidden', imageStyles[themeId])}>
+              {product.images && product.images[0] && product.images[0].startsWith('http') ? (
+                <Image
+                  src={product.images[0]}
+                  alt={product.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-muted-foreground bg-gradient-to-br from-muted to-muted/50">
+                  <span className="text-5xl font-light opacity-40">IMG</span>
+                </div>
+              )}
               
-              <div className="absolute top-2 left-2 flex flex-col gap-1">
+              <div className="absolute top-2 left-2 flex flex-col gap-1 z-10">
                 {product.featured && (
                   <Badge className="bg-accent text-accent-foreground">Featured</Badge>
                 )}
@@ -144,7 +165,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  'absolute top-2 right-2 w-8 h-8 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background',
+                  'absolute top-2 right-2 w-8 h-8 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background z-10',
                   isWishlisted && 'text-destructive'
                 )}
                 onClick={handleWishlistToggle}
@@ -152,7 +173,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
                 <Heart className={cn('w-4 h-4', isWishlisted && 'fill-current')} />
               </Button>
 
-              <Badge variant="outline" className="absolute bottom-2 left-2 bg-background/80 backdrop-blur-sm text-xs capitalize">
+              <Badge variant="outline" className="absolute bottom-2 left-2 bg-background/80 backdrop-blur-sm text-xs capitalize z-10">
                 {product.condition}
               </Badge>
             </div>
@@ -192,13 +213,23 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
         {/* OCEAN THEME - Glass morphism with floating design */}
         {themeId === 'ocean' && (
           <>
-            <div className={cn('relative bg-gradient-to-br from-primary/5 to-accent/5', imageStyles[themeId])}>
-              <div className="absolute inset-0 flex items-center justify-center text-primary/20">
-                <span className="text-5xl font-extralight">IMG</span>
-              </div>
+            <div className={cn('relative bg-gradient-to-br from-primary/5 to-accent/5 overflow-hidden', imageStyles[themeId])}>
+              {product.images && product.images[0] && product.images[0].startsWith('http') ? (
+                <Image
+                  src={product.images[0]}
+                  alt={product.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-primary/20">
+                  <span className="text-5xl font-extralight">IMG</span>
+                </div>
+              )}
               
               {(product.featured || product.promoted) && (
-                <div className="absolute top-3 left-3 flex gap-1">
+                <div className="absolute top-3 left-3 flex gap-1 z-10">
                   {product.featured && (
                     <Badge className="bg-primary/90 text-primary-foreground rounded-full px-3 gap-1">
                       <Sparkles className="w-3 h-3" /> Featured
@@ -211,7 +242,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  'absolute top-3 right-3 w-9 h-9 rounded-full bg-background/60 backdrop-blur-md hover:bg-background/80 border border-border/50',
+                  'absolute top-3 right-3 w-9 h-9 rounded-full bg-background/60 backdrop-blur-md hover:bg-background/80 border border-border/50 z-10',
                   isWishlisted && 'text-destructive bg-destructive/10'
                 )}
                 onClick={handleWishlistToggle}
@@ -265,19 +296,29 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
         {/* KILIMANJARO THEME - Bold, sharp, high contrast */}
         {themeId === 'kilimanjaro' && (
           <>
-            <div className={cn('relative bg-muted', imageStyles[themeId])}>
-              <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
-                <span className="text-6xl font-black opacity-20">IMG</span>
-              </div>
+            <div className={cn('relative bg-muted overflow-hidden', imageStyles[themeId])}>
+              {product.images && product.images[0] && product.images[0].startsWith('http') ? (
+                <Image
+                  src={product.images[0]}
+                  alt={product.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
+                  <span className="text-6xl font-black opacity-20">IMG</span>
+                </div>
+              )}
               
               {product.featured && (
-                <div className="absolute top-0 left-0 bg-primary text-primary-foreground px-3 py-1">
+                <div className="absolute top-0 left-0 bg-primary text-primary-foreground px-3 py-1 z-10">
                   <span className="text-xs font-bold uppercase tracking-wider">Top Pick</span>
                 </div>
               )}
               
               {product.promoted && (
-                <div className="absolute top-0 right-0 bg-accent text-accent-foreground px-3 py-1">
+                <div className="absolute top-0 right-0 bg-accent text-accent-foreground px-3 py-1 z-10">
                   <span className="text-xs font-bold uppercase tracking-wider">Ad</span>
                 </div>
               )}
@@ -286,7 +327,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  'absolute bottom-2 right-2 w-10 h-10 rounded-none bg-background border-2 border-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary',
+                  'absolute bottom-2 right-2 w-10 h-10 rounded-none bg-background border-2 border-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary z-10',
                   isWishlisted && 'bg-destructive text-destructive-foreground border-destructive'
                 )}
                 onClick={handleWishlistToggle}
@@ -337,12 +378,22 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
         {/* SERENGETI THEME - Organic, soft, nature-inspired */}
         {themeId === 'serengeti' && (
           <>
-            <div className={cn('relative bg-gradient-to-br from-primary/10 via-muted to-accent/10', imageStyles[themeId])}>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-5xl text-primary/10 font-serif italic">IMG</span>
-              </div>
+            <div className={cn('relative bg-gradient-to-br from-primary/10 via-muted to-accent/10 overflow-hidden', imageStyles[themeId])}>
+              {product.images && product.images[0] && product.images[0].startsWith('http') ? (
+                <Image
+                  src={product.images[0]}
+                  alt={product.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="text-5xl text-primary/10 font-serif italic">IMG</span>
+                </div>
+              )}
               
-              <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+              <div className="absolute top-3 left-3 flex flex-wrap gap-2 z-10">
                 {product.featured && (
                   <Badge className="bg-primary text-primary-foreground rounded-full px-4 py-1 gap-1.5 shadow-lg">
                     <Star className="w-3 h-3 fill-current" /> Featured
@@ -359,7 +410,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  'absolute top-3 right-3 w-10 h-10 rounded-full bg-background shadow-lg hover:shadow-xl hover:scale-110 transition-all',
+                  'absolute top-3 right-3 w-10 h-10 rounded-full bg-background shadow-lg hover:shadow-xl hover:scale-110 transition-all z-10',
                   isWishlisted && 'text-destructive'
                 )}
                 onClick={handleWishlistToggle}
@@ -367,7 +418,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
                 <Heart className={cn('w-5 h-5', isWishlisted && 'fill-current')} />
               </Button>
 
-              <div className="absolute bottom-3 left-3">
+              <div className="absolute bottom-3 left-3 z-10">
                 <Badge className="bg-background/90 backdrop-blur-sm text-foreground rounded-full px-3 capitalize shadow">
                   {product.condition}
                 </Badge>

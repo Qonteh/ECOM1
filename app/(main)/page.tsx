@@ -8,13 +8,16 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { ProductCard, ProductGrid } from '@/components/product-card';
 import { CategoryGrid } from '@/components/category-card';
-import { mockProducts, categories, regions, formatTZS } from '@/lib/data';
+import { categories, regions, formatTZS } from '@/lib/data';
+import { getAllProducts } from '@/lib/mock-data';
 import { useThemeStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
+import { useMemo } from 'react';
 
 export default function HomePage() {
-  const featuredProducts = mockProducts.filter((p) => p.featured);
-  const recentProducts = mockProducts.slice(0, 8);
+  const allProducts = useMemo(() => getAllProducts(), []);
+  const featuredProducts = allProducts.filter((p) => p.featured);
+  const recentProducts = allProducts.slice(0, 8);
   const { themeId } = useThemeStore();
 
   return (
